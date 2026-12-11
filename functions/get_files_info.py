@@ -11,6 +11,14 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
             return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
         if not os.path.isdir(target_dir):
             return f'Error: "{directory}" is not a directory'
-        return f'Success: "{directory}" is within the working directory'
+        files_in_dir = os.listdir(target_dir)
+        completed = []
+        for files in files_in_dir:
+            file_path = os.path.join(target_dir, files)
+            filesize = os.path.getsize(file_path)
+            isdir = os.path.isdir(file_path)
+            completed.append(f"- {files}: file_size={filesize} bytes, is_dir={isdir}")
+        return "\n".join(completed)
+
     except Exception as e:
-        return f"Error: {e}"
+        return f"Error: listing files: {e}"
